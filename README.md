@@ -2,11 +2,7 @@
 
 ## Abstract
 
-Confined spaces are enclosed or partially enclosed environments with restricted access for people and equipment. Their interiors cannot be fully observed from outside, and global navigation satellite system (GNSS) signals are often unreliable. Poor lighting, dust, and occlusion degrade observations. Repetitive structures can lead to false matches and unstable pose estimates. For a robot, the challenge is to turn images, depth measurements, or laser scans into a map that supports localization, planning, inspection, and safe operation.
-
-Drawing on 303 sources, we examine eight approaches to 3D reconstruction: offline geometric reconstruction, simultaneous localization and mapping, neural implicit fields, 3D Gaussian splatting (3DGS), feed-forward reconstruction, active viewpoint planning, semantic reconstruction, and 4D Gaussian splatting (4DGS). We compare their inputs, scene representations, optimization procedures, and outputs. We also examine the scale, sensor data, and ground truth of widely used datasets.
-
-Applications in utility and transport tunnels, mines, caves, collapsed structures, and industrial service spaces show that current methods support surveying, inspection, and operational decisions. Yet accumulated drift and gaps in coverage can compromise map consistency, particularly where surfaces lack texture, objects obscure one another, or communication is intermittent. A detailed reconstruction may still leave a robot unable to judge where it can travel safely. Few benchmarks test long traverses, recovery from degraded sensing, or the effects of mapping errors on task outcomes. Tests of sustained autonomy should reproduce these conditions and include communication outages. Robots also need reliable ways to convert reconstructions into task maps that distinguish traversable areas from hazards.
+In tunnels, mines and caves, poor lighting obscures surface detail, while repetitive geometry makes it difficult for robots to track their position. We review eight approaches to 3D reconstruction in confined spaces, the datasets used to evaluate them and their applications in inspection, exploration and rescue. Few benchmarks test whether robots can recover from tracking failures or how gaps in a map affect navigation.
 
 <table align="center"><tr><td align="center" width="25%"><a href="references.md"><strong>303</strong><br>References</a></td><td align="center" width="25%"><a href="#reconstruction-methods"><strong>8</strong><br>Method families</a></td><td align="center" width="25%"><a href="datasets.md"><strong>7</strong><br>Dataset tables</a></td><td align="center" width="25%"><a href="#applications"><strong>5</strong><br>Applications</a></td></tr></table>
 
@@ -47,11 +43,7 @@ Each section pairs widely cited methods with studies in confined spaces. The [ap
 To measure pitting inside a sewer pipe, surveyors reconstruct the pipe wall from overlapping photographs after the inspection. In the scaled model, the intact surface around each pit provides a reference for measuring its depth.
 
 <details>
-<summary><strong>Workflow and studies</strong> · Camera poses, point clouds and meshes · 4 general methods, 6 studies in confined spaces</summary>
-
-![Offline reconstruction from multiview imagery.](figures/fig-03.png)
-
-<p align="center"><em>Offline reconstruction from multiview imagery.</em></p>
+<summary><strong>Selected studies</strong> · Camera poses, point clouds and meshes · 4 general methods, 6 studies in confined spaces</summary>
 
 **General methods**
 
@@ -175,11 +167,7 @@ For leak mapping in a utility tunnel, the centerline and cross sections help con
 Photographs taken far apart in a subway tunnel can show nearly identical stretches of lining. An image-based model may mistake one stretch for another. With mobile LiDAR scans as input, a feed-forward model starts from measured 3D points and uses their local arrangement to reconstruct the tunnel surface.
 
 <details>
-<summary><strong>Workflow and studies</strong> · Point maps, depth and camera estimates · 5 general methods, 1 study in confined spaces</summary>
-
-![Feed-forward 3D reconstruction from multiple images.](figures/fig-07.png)
-
-<p align="center"><em>Feed-forward 3D reconstruction from multiple images.</em></p>
+<summary><strong>Selected studies</strong> · Point maps, depth and camera estimates · 5 general methods, 1 study in confined spaces</summary>
 
 **General methods**
 
@@ -233,11 +221,7 @@ Where should a robot scan next when it reaches a dead end in a mine? The next us
 A pipe bracket belongs on the equipment map of a utility tunnel but can distort a cross section fitted to the wall. Semantic labels let surveyors exclude the bracket from the fit without removing it from the map.
 
 <details>
-<summary><strong>Workflow and studies</strong> · Labels, instances and language queries · 5 general methods, 3 studies in confined spaces</summary>
-
-![Three ways to incorporate semantics into 3D reconstruction [22,212,213].](figures/fig-09.png)
-
-<p align="center"><em>Three ways to incorporate semantics into 3D reconstruction [<a href="references.md#ref-22">22</a>,<a href="references.md#ref-212">212</a>,<a href="references.md#ref-213">213</a>].</em></p>
+<summary><strong>Selected studies</strong> · Labels, instances and language queries · 5 general methods, 3 studies in confined spaces</summary>
 
 **General methods**
 
@@ -264,11 +248,7 @@ A pipe bracket belongs on the equipment map of a utility tunnel but can distort 
 As a robot moves through a dim tunnel, its lamp casts shifting shadows on stationary walls. A 4D Gaussian model needs to distinguish these changes in illumination from the motion of workers or vehicles.
 
 <details>
-<summary><strong>Workflow and studies</strong> · Scene geometry over time · 3 general methods, 1 study in confined spaces</summary>
-
-![Temporal representations and rendering for dynamic reconstruction with 4DGS.](figures/fig-10.png)
-
-<p align="center"><em>Temporal representations and rendering for dynamic reconstruction with 4DGS.</em></p>
+<summary><strong>Selected studies</strong> · Scene geometry over time · 3 general methods, 1 study in confined spaces</summary>
 
 **General methods**
 
@@ -347,16 +327,7 @@ A laser scan can reveal a distorted tunnel wall but cannot tell us the robot’s
 
 At a junction, a robot can estimate how much unknown space each route might reveal. During the [DARPA Subterranean Challenge](https://doi.org/10.1146/annurev-control-062722-100728), [CERBERUS](https://doi.org/10.1126/scirobotics.abp9742) used a [3D occupancy map](https://arxiv.org/abs/2201.07067) to make this decision underground. Inspection poses a different question: which surface has already been observed, but from too few angles to reconstruct it well?
 
-<details>
-<summary><strong>Outdoor comparison</strong> · Planning additional views with Plan3D</summary>
-
-![Aerial reconstruction with Plan3D: (a) initial viewpoints, (b) coarse model, (c) additional viewpoints and flight path, and (d) final model [303].](figures/fig-16.jpg)
-
-<p align="center"><em>Aerial reconstruction with Plan3D: (a) initial viewpoints, (b) coarse model, (c) additional viewpoints and flight path, and (d) final model [<a href="references.md#ref-303">303</a>].</em></p>
-
-In this [outdoor church survey](https://arxiv.org/abs/1705.09314), a coarse reconstruction guided the choice of additional viewpoints. The enlarged views of the dome show the detail recovered on the second pass. The example illustrates the planning principle, not an underground deployment.
-
-</details>
+In an outdoor survey of a church, [Plan3D](https://arxiv.org/abs/1705.09314) [\[303\]](references.md#ref-303) used a coarse model to select additional viewpoints for a closer look at the dome.
 
 ## Research directions
 
