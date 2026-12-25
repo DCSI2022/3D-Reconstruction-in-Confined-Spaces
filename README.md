@@ -34,7 +34,7 @@ In tunnels, mines and caves, poor lighting obscures surface detail, while repeti
 
 A single inspection in a confined space can involve several of the eight methods below. In a utility tunnel, for example, a robot may use SLAM to track its position, identify a valve on the 3D map and plan another view if a pipe blocks the camera.
 
-Each section pairs widely cited methods with studies in confined spaces. The [application studies](#applications) show how the resulting maps are used in practice. Section 3 of the survey gives the full comparison. The [reference index](references.md) lists all 303 sources.
+Each section pairs general methods published in 2025 and 2026 with studies in confined spaces from across the survey. The [application studies](#applications) show how robots and surveyors use the resulting maps. For earlier methods, see Section 3 of the survey and the [reference index](references.md).
 
 *A dash in the Code column means no public implementation was verified.*
 
@@ -43,16 +43,14 @@ Each section pairs widely cited methods with studies in confined spaces. The [ap
 To measure pitting inside a sewer pipe, surveyors reconstruct the pipe wall from overlapping photographs after the inspection. In the scaled model, the intact surface around each pit provides a reference for measuring its depth.
 
 <details>
-<summary><strong>Selected studies</strong> · Camera poses, point clouds and meshes · 4 general methods, 6 studies in confined spaces</summary>
+<summary><strong>Selected studies</strong> · Camera poses, point clouds and meshes · 2 general methods, 6 studies in confined spaces</summary>
 
 **General methods**
 
 | Method or study | Focus | Publication | Code |
 | --- | --- | --- | --- |
-| **COLMAP** [\[26\]](references.md#ref-26) | Camera poses and sparse structure | [CVPR 2016](<https://openaccess.thecvf.com/content_cvpr_2016/html/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.html>) | [GitHub](https://github.com/colmap/colmap) |
-| **LoFTR** [\[29\]](references.md#ref-29) | Matching image features without a keypoint detector | [CVPR 2021](<https://openaccess.thecvf.com/content/CVPR2021/html/Sun_LoFTR_Detector-Free_Local_Feature_Matching_With_Transformers_CVPR_2021_paper.html>) | [GitHub](https://github.com/zju3dv/LoFTR) |
-| **MVSNet** [\[33\]](references.md#ref-33) | Depth from calibrated images | [ECCV 2018](<https://doi.org/10.48550/arXiv.1804.02505>) | [GitHub](https://github.com/YoYo000/MVSNet) |
-| **CasMVSNet** [\[36\]](references.md#ref-36) | Cascaded cost volumes for high-resolution stereo | [CVPR 2020](<https://arxiv.org/abs/1912.06378>) | [GitHub](https://github.com/alibaba/cascade-stereo) |
+| **SPE-MVS** [\[45\]](references.md#ref-45)<br>[Project](https://github.com/bdwsq1996/SPE-MVS) | Using monocular depth priors to encode spatial position in multiview stereo | [CVPR 2026](<https://openaccess.thecvf.com/content/CVPR2026/html/Wang_SPE-MVS_Spatial_Position_Encoding_Enhanced_Multi-View_Stereo_with_Monocular_Depth_CVPR_2026_paper.html>) | - |
+| **MVSAnywhere** [\[44\]](references.md#ref-44) | Estimating depth in unseen scenes from multiple calibrated views | [CVPR 2025](<https://arxiv.org/abs/2503.22430>) | [GitHub](https://github.com/nianticlabs/mvsanywhere) |
 
 **Studies in confined spaces**
 
@@ -72,7 +70,7 @@ To measure pitting inside a sewer pipe, surveyors reconstruct the pipe wall from
 In confined spaces such as long, straight mine tunnels, successive LiDAR scans often show nearly identical cross sections. The walls constrain a robot’s lateral position but give little indication of how far it has traveled along the tunnel.
 
 <details>
-<summary><strong>Workflow and studies</strong> · Robot trajectory and map · 7 general methods, 5 studies in confined spaces</summary>
+<summary><strong>Workflow and studies</strong> · Robot trajectory and map · 2 general methods, 5 studies in confined spaces</summary>
 
 ![SLAM workflow and commonly used sensors [65–69].](figures/fig-04.png)
 
@@ -82,13 +80,8 @@ In confined spaces such as long, straight mine tunnels, successive LiDAR scans o
 
 | Method or study | Focus | Publication | Code |
 | --- | --- | --- | --- |
-| **KinectFusion** [\[91\]](references.md#ref-91) | Real-time dense surface mapping and tracking | [ISMAR 2011](<https://www.microsoft.com/en-us/research/publication/kinectfusion-real-time-dense-surface-mapping-tracking/>) | - |
-| **LSD-SLAM** [\[73\]](references.md#ref-73) | Direct monocular tracking and mapping | [ECCV 2014](<https://doi.org/10.1007/978-3-319-10605-2_54>) | [GitHub](https://github.com/tum-vision/lsd_slam) |
-| **ORB-SLAM2** [\[71\]](references.md#ref-71) | Monocular, stereo and RGB-D cameras | [IEEE T-RO 2017](<https://arxiv.org/abs/1610.06475>) | [GitHub](https://github.com/raulmur/ORB_SLAM2) |
-| **ORB-SLAM3** [\[72\]](references.md#ref-72) | Visual and visual-inertial mapping | [IEEE T-RO 2021](<https://arxiv.org/abs/2007.11898>) | [GitHub](https://github.com/UZ-SLAMLab/ORB_SLAM3) |
-| **VINS-Mono** [\[83\]](references.md#ref-83) | State estimation with a monocular camera and an IMU | [IEEE T-RO 2018](<https://arxiv.org/abs/1708.03852>) | [GitHub](https://github.com/HKUST-Aerial-Robotics/VINS-Mono) |
-| **LIO-SAM** [\[86\]](references.md#ref-86) | LiDAR and inertial measurements | [IROS 2020](<https://arxiv.org/abs/2007.00258>) | [GitHub](https://github.com/TixiaoShan/LIO-SAM) |
-| **FAST-LIO2** [\[88\]](references.md#ref-88) | Direct scan-to-map registration | [IEEE T-RO 2022](<https://arxiv.org/abs/2107.06829>) | [GitHub](https://github.com/hku-mars/FAST_LIO) |
+| **FAST-LIVO2** [\[89\]](references.md#ref-89) | Direct pose estimation from LiDAR scans, image patches and inertial data | [IEEE T-RO 2025](<https://arxiv.org/abs/2408.14035>) | [GitHub](https://github.com/hku-mars/FAST-LIVO2) |
+| **GS-LIVO** [\[101\]](references.md#ref-101) | Updating a Gaussian map online with LiDAR, camera and IMU measurements | [IEEE T-RO 2025](<https://arxiv.org/abs/2501.08672>) | [GitHub](https://github.com/HKUST-Aerial-Robotics/GS-LIVO) |
 
 **Studies in confined spaces**
 
@@ -107,7 +100,7 @@ In confined spaces such as long, straight mine tunnels, successive LiDAR scans o
 A neural radiance field can reproduce the appearance of a rescue shaft even when it places the wall at the wrong depth. In a [controlled experiment](https://doi.org/10.3390/s26123847), researchers fitted circles to cross sections of the reconstructed shaft and compared the fitted radii with half the measured shaft diameter.
 
 <details>
-<summary><strong>Workflow and studies</strong> · Radiance and surface geometry · 4 general methods, 2 studies in confined spaces</summary>
+<summary><strong>Workflow and studies</strong> · Radiance and surface geometry · 1 general method, 2 studies in confined spaces</summary>
 
 ![Scene representation and rendering in NeRF [18,116].](figures/fig-05.png)
 
@@ -117,10 +110,7 @@ A neural radiance field can reproduce the appearance of a rescue shaft even when
 
 | Method or study | Focus | Publication | Code |
 | --- | --- | --- | --- |
-| **NeRF** [\[18\]](references.md#ref-18) | Continuous radiance fields | [ECCV 2020](<https://arxiv.org/abs/2003.08934>) | [GitHub](https://github.com/bmild/nerf) |
-| **Mip-NeRF** [\[117\]](references.md#ref-117) | Antialiasing across image scales | [ICCV 2021](<https://arxiv.org/abs/2103.13415>) | [GitHub](https://github.com/google/mipnerf) |
-| **NeuS** [\[121\]](references.md#ref-121) | Signed distance fields for surface recovery | [NeurIPS 2021](<https://doi.org/10.48550/arxiv.2106.10689>) | [GitHub](https://github.com/Totoro97/NeuS) |
-| **Instant-NGP** [\[125\]](references.md#ref-125) | Multiresolution hash encoding | [ACM TOG 2022](<https://arxiv.org/abs/2201.05989>) | [GitHub](https://github.com/NVlabs/instant-ngp) |
+| **NeRFPrior** [\[151\]](references.md#ref-151) | Using radiance field predictions to fit a signed distance field to indoor surfaces | [CVPR 2025](<https://openaccess.thecvf.com/content/CVPR2025/html/Zhang_NeRFPrior_Learning_Neural_Radiance_Field_as_a_Prior_for_Indoor_CVPR_2025_paper.html>) | [GitHub](https://github.com/wen-yuan-zhang/NeRFPrior) |
 
 **Studies in confined spaces**
 
@@ -136,7 +126,7 @@ A neural radiance field can reproduce the appearance of a rescue shaft even when
 For leak mapping in a utility tunnel, the centerline and cross sections help constrain Gaussians to the lining. Fusing depth maps rendered from several viewpoints produces a surface mesh on which inspectors can mark leaks and measure their extent.
 
 <details>
-<summary><strong>Workflow and studies</strong> · Explicit Gaussian scene representation · 4 general methods, 4 studies in confined spaces</summary>
+<summary><strong>Workflow and studies</strong> · Explicit Gaussian scene representation · 5 general methods, 4 studies in confined spaces</summary>
 
 ![Scene representation, optimization, and rendering in 3DGS.](figures/fig-06.png)
 
@@ -146,10 +136,11 @@ For leak mapping in a utility tunnel, the centerline and cross sections help con
 
 | Method or study | Focus | Publication | Code |
 | --- | --- | --- | --- |
-| **3DGS** [\[19\]](references.md#ref-19) | Real-time novel view synthesis | [SIGGRAPH 2023](<https://doi.org/10.48550/arXiv.2308.04079>) | [GitHub](https://github.com/graphdeco-inria/gaussian-splatting) |
-| **Mip-Splatting** [\[155\]](references.md#ref-155) | Aliasing at different sampling scales | [CVPR 2024](<https://arxiv.org/abs/2311.16493>) | [GitHub](https://github.com/autonomousvision/mip-splatting) |
-| **2DGS** [\[158\]](references.md#ref-158) | Surface reconstruction with planar Gaussian disks | [SIGGRAPH 2024](<https://arxiv.org/abs/2403.17888>) | [GitHub](https://github.com/hbb1/2d-gaussian-splatting) |
-| **SuGaR** [\[159\]](references.md#ref-159) | Mesh extraction from surface-aligned Gaussians | [CVPR 2024](<https://openaccess.thecvf.com/content/CVPR2024/html/Guedon_SuGaR_Surface-Aligned_Gaussian_Splatting_for_Efficient_3D_Mesh_Reconstruction_and_CVPR_2024_paper.html>) | [GitHub](https://github.com/Anttwo/SuGaR) |
+| **ARGP** [\[166\]](references.md#ref-166) | Pruning low-opacity Gaussians and selectively restoring them during fine-tuning | [IEEE TCSVT 2026](<https://ieeexplore.ieee.org/abstract/document/11421426>) | [GitHub](https://github.com/Sinyo-Liu/ARGP) |
+| **SurfaceSplat** [\[163\]](references.md#ref-163) | Refining a signed distance field with views rendered from Gaussians | [ICCV 2025](<https://arxiv.org/abs/2507.15602>) | [GitHub](https://github.com/aim-uofa/SurfaceSplat) |
+| **PGSR** [\[160\]](references.md#ref-160) | Recovering surfaces with planar Gaussians and multiview depth constraints | [IEEE TVCG 2025](<https://arxiv.org/abs/2406.06521>) | [GitHub](https://github.com/zju3dv/PGSR) |
+| **DN-Splatter** [\[161\]](references.md#ref-161) | Using depth and surface normals to guide Gaussian fitting and mesh extraction | [WACV 2025](<https://arxiv.org/abs/2403.17822>) | [GitHub](https://github.com/DivingFishes/dn-splatter) |
+| **Speedy-Splat** [\[165\]](references.md#ref-165) | Limiting the pixels each Gaussian affects and pruning redundant Gaussians | [CVPR 2025](<https://openaccess.thecvf.com/content/CVPR2025/html/Hanson_Speedy-Splat_Fast_3D_Gaussian_Splatting_with_Sparse_Pixels_and_Sparse_CVPR_2025_paper.html>) | [GitHub](https://github.com/j-alex-hanson/speedy-splat) |
 
 **Studies in confined spaces**
 
@@ -173,11 +164,11 @@ Photographs taken far apart in a subway tunnel can show nearly identical stretch
 
 | Method or study | Focus | Publication | Code |
 | --- | --- | --- | --- |
-| **DUSt3R** [\[20\]](references.md#ref-20) | Point maps from two views | [CVPR 2024](<https://arxiv.org/abs/2312.14132>) | [GitHub](https://github.com/naver/dust3r) |
-| **MASt3R** [\[178\]](references.md#ref-178) | Image matching in 3D | [ECCV 2024](<https://arxiv.org/abs/2406.09756>) | [GitHub](https://github.com/naver/mast3r) |
-| **VGGT** [\[181\]](references.md#ref-181) | Cameras, depth, point maps and tracks | [CVPR 2025](<https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html>) | [GitHub](https://github.com/facebookresearch/vggt) |
-| **Depth Anything 3** [\[189\]](references.md#ref-189) | Geometrically consistent depth across views | [ICLR 2026](<https://doi.org/10.48550/arXiv.2511.10647>) | [GitHub](https://github.com/ByteDance-Seed/Depth-Anything-3) |
-| **pixelSplat** [\[183\]](references.md#ref-183) | Gaussian predictions from image pairs | [CVPR 2024](<https://arxiv.org/abs/2312.12337>) | [GitHub](https://github.com/dcharatan/pixelsplat) |
+| **Depth Anything 3** [\[189\]](references.md#ref-189) | Predicting consistent depth maps and camera rays across views | [ICLR 2026](<https://arxiv.org/abs/2511.10647>) | [GitHub](https://github.com/ByteDance-Seed/Depth-Anything-3) |
+| **VGGT** [\[181\]](references.md#ref-181) | Joint prediction of cameras, depth, point maps and point tracks | [CVPR 2025](<https://openaccess.thecvf.com/content/CVPR2025/html/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.html>) | [GitHub](https://github.com/facebookresearch/vggt) |
+| **CUT3R** [\[180\]](references.md#ref-180) | Updating a persistent scene representation as new images arrive | [CVPR 2025](<https://openaccess.thecvf.com/content/CVPR2025/html/Wang_Continuous_3D_Perception_Model_with_Persistent_State_CVPR_2025_paper.html>) | [GitHub](https://github.com/CUT3R/CUT3R) |
+| **MV-DUSt3R+** [\[191\]](references.md#ref-191) | Reconstructing a scene from sparse views in a single forward pass | [CVPR 2025](<https://openaccess.thecvf.com/content/CVPR2025/html/Tang_MV-DUSt3R_Single-Stage_Scene_Reconstruction_from_Sparse_Views_In_2_Seconds_CVPR_2025_paper.html>) | [GitHub](https://github.com/facebookresearch/mvdust3r) |
+| **NoPoSplat** [\[186\]](references.md#ref-186) | Gaussian reconstruction from sparse images without known poses | [ICLR 2025](<https://arxiv.org/abs/2410.24207>) | [GitHub](https://github.com/cvg/NoPoSplat) |
 
 **Studies in confined spaces**
 
@@ -192,7 +183,7 @@ Photographs taken far apart in a subway tunnel can show nearly identical stretch
 Where should a robot scan next when it reaches a dead end in a mine? The next useful viewpoint may be back at a junction. A map of the surveyed passages lets the robot plan a return route and approach an unexplored branch.
 
 <details>
-<summary><strong>Workflow and studies</strong> · Where to observe next · 3 general methods, 3 studies in confined spaces</summary>
+<summary><strong>Workflow and studies</strong> · Where to observe next · 1 general method, 3 studies in confined spaces</summary>
 
 ![Active reconstruction through next-best-view selection, path planning, and map updates.](figures/fig-08.png)
 
@@ -202,9 +193,7 @@ Where should a robot scan next when it reaches a dead end in a mine? The next us
 
 | Method or study | Focus | Publication | Code |
 | --- | --- | --- | --- |
-| **RH-NBV** [\[204\]](references.md#ref-204) | Receding-horizon viewpoint selection | [ICRA 2016](<https://doi.org/10.1109/ICRA.2016.7487281>) | [GitHub](https://github.com/ethz-asl/nbvplanner) |
-| **FUEL** [\[206\]](references.md#ref-206) | Frontier-based exploration with aerial robots | [IEEE RA-L 2021](<https://arxiv.org/abs/2010.11561>) | [GitHub](https://github.com/HKUST-Aerial-Robotics/FUEL) |
-| **ActiveNeRF** [\[195\]](references.md#ref-195) | Selecting views from radiance field uncertainty | [ECCV 2022](<https://arxiv.org/abs/2209.08546>) | [GitHub](https://github.com/LeapLabTHU/ActiveNeRF) |
+| **PB-NBV** [\[199\]](references.md#ref-199) | Ranking viewpoints by projecting ellipsoids fitted to clusters of voxels | [IEEE RA-L 2025](<https://arxiv.org/abs/2501.10663>) | [GitHub](https://github.com/dspangpang/pb_nbv) |
 
 **Studies in confined spaces**
 
@@ -221,17 +210,15 @@ Where should a robot scan next when it reaches a dead end in a mine? The next us
 A pipe bracket belongs on the equipment map of a utility tunnel but can distort a cross section fitted to the wall. Semantic labels let surveyors exclude the bracket from the fit without removing it from the map.
 
 <details>
-<summary><strong>Selected studies</strong> · Labels, instances and language queries · 5 general methods, 3 studies in confined spaces</summary>
+<summary><strong>Selected studies</strong> · Labels, instances and language queries · 3 general methods, 3 studies in confined spaces</summary>
 
 **General methods**
 
 | Method or study | Focus | Publication | Code |
 | --- | --- | --- | --- |
-| **SemanticFusion** [\[22\]](references.md#ref-22) | Fusing pixel labels into a 3D map | [ICRA 2017](<https://arxiv.org/abs/1609.05130>) | [GitHub](https://github.com/dyson-robotics-lab/SemanticFusion) |
-| **Kimera** [\[103\]](references.md#ref-103) | Metric and semantic reconstruction | [ICRA 2020](<https://arxiv.org/abs/1910.02490>) | [GitHub](https://github.com/MIT-SPARK/Kimera) |
-| **LERF** [\[216\]](references.md#ref-216) | Locating objects by text query | [ICCV 2023](<https://openaccess.thecvf.com/content/ICCV2023/html/Kerr_LERF_Language_Embedded_Radiance_Fields_ICCV_2023_paper.html>) | [GitHub](https://github.com/kerrj/lerf) |
-| **ConceptGraphs** [\[107\]](references.md#ref-107) | Open-vocabulary 3D scene graphs | [ICRA 2024](<https://arxiv.org/abs/2309.16650>) | [GitHub](https://github.com/concept-graphs/concept-graphs) |
-| **LangSplat** [\[212\]](references.md#ref-212) | Language features for querying a Gaussian scene | [CVPR 2024](<https://openaccess.thecvf.com/content/CVPR2024/html/Qin_LangSplat_3D_Language_Gaussian_Splatting_CVPR_2024_paper.html>) | [GitHub](https://github.com/minghanqin/LangSplat) |
+| **Uni3R** [\[221\]](references.md#ref-221) | Predicting geometry and semantic features together from unposed images | [CVPR 2026](<https://openaccess.thecvf.com/content/CVPR2026/html/Sun_Uni3R_Unified_3D_Reconstruction_and_Semantic_Understanding_via_Generalizable_Gaussian_CVPR_2026_paper.html>) | [GitHub](https://github.com/HorizonRobotics/Uni3R) |
+| **GenSplat** [\[222\]](references.md#ref-222)<br>[Project](https://github.com/fawnliu/GenSplat) | Locating objects in new Gaussian scenes from natural language queries | [CVPR 2026](<https://openaccess.thecvf.com/content/CVPR2026/html/Liu_GenSplat_Bridging_the_Generalization_Gap_in_3DGS_Language_Comprehension_CVPR_2026_paper.html>) | - |
+| **LangSplatV2** [\[220\]](references.md#ref-220) | Fast rendering of high-dimensional language features | [NeurIPS 2025](<https://proceedings.neurips.cc/paper_files/paper/2025/hash/feb14cd8a37e800f38edba497e847363-Abstract-Conference.html>) | [GitHub](https://github.com/ZhaoYujie2002/LangSplatV2) |
 
 **Studies in confined spaces**
 
@@ -248,15 +235,16 @@ A pipe bracket belongs on the equipment map of a utility tunnel but can distort 
 As a robot moves through a dim tunnel, its lamp casts shifting shadows on stationary walls. A 4D Gaussian model needs to distinguish these changes in illumination from the motion of workers or vehicles.
 
 <details>
-<summary><strong>Selected studies</strong> · Scene geometry over time · 3 general methods, 1 study in confined spaces</summary>
+<summary><strong>Selected studies</strong> · Scene geometry over time · 4 general methods, 1 study in confined spaces</summary>
 
 **General methods**
 
 | Method or study | Focus | Publication | Code |
 | --- | --- | --- | --- |
-| **Dynamic 3D Gaussians** [\[226\]](references.md#ref-226) | Tracking persistent scene elements | [3DV 2024](<https://arxiv.org/abs/2308.09713>) | [GitHub](https://github.com/JonathonLuiten/Dynamic3DGaussians) |
-| **4D Gaussian Splatting** [\[23\]](references.md#ref-23) | Time-dependent deformation | [CVPR 2024](<https://openaccess.thecvf.com/content/CVPR2024/html/Wu_4D_Gaussian_Splatting_for_Real-Time_Dynamic_Scene_Rendering_CVPR_2024_paper.html>) | [GitHub](https://github.com/hustvl/4DGaussians) |
-| **Deformable 3D Gaussians** [\[227\]](references.md#ref-227) | Dynamic scenes from monocular video | [CVPR 2024](<https://openaccess.thecvf.com/content/CVPR2024/html/Yang_Deformable_3D_Gaussians_for_High-Fidelity_Monocular_Dynamic_Scene_Reconstruction_CVPR_2024_paper.html>) | [GitHub](https://github.com/ingra14m/Deformable-3D-Gaussians) |
+| **4C4D** [\[231\]](references.md#ref-231) | Reconstructing dynamic scenes from video captured by four cameras | [CVPR 2026](<https://openaccess.thecvf.com/content/CVPR2026/html/Zhou_4C4D_4_Camera_4D_Gaussian_Splatting_CVPR_2026_paper.html>) | [GitHub](https://github.com/yangzf-1023/4C4D) |
+| **4DSurf** [\[232\]](references.md#ref-232)<br>[Meshes](https://github.com/RyansLearning/4DSurf) | Aligning Gaussian motion with a changing surface across video frames | [CVPR 2026](<https://openaccess.thecvf.com/content/CVPR2026/html/Wu_4DSurf_High-Fidelity_Dynamic_Scene_Surface_Reconstruction_CVPR_2026_paper.html>) | - |
+| **MoVieS** [\[233\]](references.md#ref-233) | Recovering geometry and motion from monocular video for novel view synthesis | [CVPR 2026](<https://openaccess.thecvf.com/content/CVPR2026/html/Lin_MoVieS_Motion-Aware_4D_Dynamic_View_Synthesis_in_One_Second_CVPR_2026_paper.html>) | [GitHub](https://github.com/chenguolin/MoVieS) |
+| **GauSTAR** [\[230\]](references.md#ref-230) | Tracking deforming surfaces by attaching Gaussians to mesh faces | [CVPR 2025](<https://openaccess.thecvf.com/content/CVPR2025/html/Zheng_GauSTAR_Gaussian_Surface_Tracking_and_Reconstruction_CVPR_2025_paper.html>) | [GitHub](https://github.com/eth-ait/GauSTAR) |
 
 **Studies in confined spaces**
 
